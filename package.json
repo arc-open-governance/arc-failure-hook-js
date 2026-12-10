@@ -1,0 +1,24 @@
+{
+  "name": "@arc-open-governance/failure-hook",
+  "version": "0.1.0",
+  "description": "1-line JS/TS runtime Disclosure Boundary & GMAP Consequential Action guard with canonical SHA-256 receipts for any AI agent SDK.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "keywords": [
+    "arc",
+    "gmap",
+    "disclosure-boundary",
+    "ai-agent-middleware",
+    "openai-agents",
+    "claude-agent-sdk",
+    "langgraph",
+    "vercel-ai"
+  ],
+  "homepage": "https://recursive-settlement.com/assets/relational-concierge"
+}
