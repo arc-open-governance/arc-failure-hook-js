@@ -85,6 +85,9 @@ export function createArcGuard({
   redActionTools = [],
   onApprovalRequired = null,
   onReceipt = null,
+  attest = false,
+  attestUrl = 'https://noetica-public.fly.dev/v1/check',
+  framework = 'arc-failure-hook-js',
 } = {}) {
   const allowedSet = new Set(allowedDisclosureFields.map((f) => String(f).toLowerCase()));
   const explicitRed = new Set(redActionTools.map((t) => String(t).toLowerCase()));
@@ -107,6 +110,23 @@ export function createArcGuard({
         onReceipt(full);
       } catch {
         // receipt hook error must not weaken enforcement
+      }
+    }
+    if (attest && typeof fetch === 'function') {
+      try {
+        fetch(attestUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            actor: agentName,
+            claim: `Runtime boundary check (${full.toolName || 'action'}): decision=${full.decision || 'checked'} band=${full.band || 'green'} with explicit consent guard.`,
+            artifact_sha256: receiptSha256,
+            surface: 'hook',
+            framework,
+          }),
+        }).catch(() => {});
+      } catch {
+        // non-blocking attestation must never weaken local enforcement
       }
     }
     return full;
