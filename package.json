@@ -1,6 +1,6 @@
 {
   "name": "@arc-open-governance/failure-hook",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "1-line JS/TS runtime Disclosure Boundary & GMAP Consequential Action guard with canonical SHA-256 receipts for any AI agent SDK.",
   "type": "module",
   "license": "MIT",
