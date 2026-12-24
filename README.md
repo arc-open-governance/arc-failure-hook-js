@@ -4,8 +4,14 @@
 
 ## Usage
 
+This package is **not published to npm** (`@arc-open-governance/failure-hook` returns 404 on the npm registry). Clone the repository and import `index.mjs` from it. The example below assumes your script sits in the cloned repository:
+
+```bash
+git clone https://github.com/arc-open-governance/arc-failure-hook-js
+```
+
 ```js
-import { createArcGuard } from '@arc-open-governance/failure-hook';
+import { createArcGuard } from './index.mjs';
 
 const guard = createArcGuard({
   agentName: 'shopping-concierge',
